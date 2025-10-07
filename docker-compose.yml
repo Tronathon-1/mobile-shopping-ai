@@ -39,9 +39,9 @@ services:
     
 
   frontend:
-    build: 
+    build:
       context: ./frontend
-      dockerfile: ./frontend/Dockerfile
+      dockerfile: Dockerfile
     container_name: mobile_shopping_frontend
     restart: always
     ports:
