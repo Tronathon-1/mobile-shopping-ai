@@ -6,6 +6,9 @@
 /backend/__pycache__
 /backend/logs
 
+/frontend/node_modules
+
+/.env
 
 # dependencies
 /node_modules

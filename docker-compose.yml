@@ -4,8 +4,6 @@ services:
   backend:
     build: ./backend
     container_name: mobile_shopping_backend
-    env_file:
-      - ./backend/.env
     ports:
       - "8000:8000"
     environment:
@@ -22,6 +20,8 @@ services:
   postgres:
     image: postgres:latest
     container_name: mobile_shopping_db
+    env_file:
+      - .env
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -40,8 +40,8 @@ services:
 
   frontend:
     build: 
-      context: ./
-      dockerfile: Dockerfile
+      context: ./frontend
+      dockerfile: ./frontend/Dockerfile
     container_name: mobile_shopping_frontend
     restart: always
     ports:
@@ -52,7 +52,7 @@ services:
     depends_on:
       - backend
     volumes:
-      - ./:/app
+      - /frontend/app
       - /app/node_modules
       
 
@@ -60,4 +60,6 @@ volumes:
   postgres_data:
     driver: local
   backend_logs:
+    driver: local
+  frontend_logs:
     driver: local
