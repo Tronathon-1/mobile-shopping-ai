@@ -15,4 +15,5 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # Initialize database on container start
-CMD python database.py && uvicorn main:app --host 0.0.0.0 --port 8000
+# CMD python database.py && uvicorn main:app --host 0.0.0.0 --port 8000
+CMD ["sh", "-c", "python database.py && uvicorn main:app --host 0.0.0.0 --port 8000"]

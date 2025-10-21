@@ -15,10 +15,8 @@ if GEMINI_AVAILABLE:
     try:
         from langchain_google_genai import ChatGoogleGenerativeAI
         
-        
-        # Initialize Gemini model
         llm = ChatGoogleGenerativeAI(
-            model="gemini-2.5-flash",  # Free tier model
+            model="gemini-2.5-flash", 
             google_api_key=GEMINI_API_KEY,
             temperature=0.7,
             convert_system_message_to_human=True  # Gemini doesn't support system messages directly
